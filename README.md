@@ -45,9 +45,9 @@ TesterPresent (suppressed)   Tx: 3E 80
 ```c
 #include "uds.h"
 
-static uint8_t vin[17] = "WDB0000000TEST001";
+static uint8_t vin[] = "WDB0000000TEST001";   /* 17 chars + NUL */
 static const uds_did_t dids[] = {
-    {0xF190, vin, sizeof(vin), false},
+    {0xF190, vin, sizeof(vin) - 1u, false},
 };
 
 static uint32_t get_seed(void)        { return trng_read(); }
