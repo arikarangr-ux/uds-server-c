@@ -21,12 +21,14 @@ static int tests_failed;
 
 /* ---- Fixtures ----------------------------------------------------------- */
 
-static uint8_t vin[17]      = "WDB0000000TEST001";
+/* String literal includes a NUL; the DID length below excludes it. */
+static uint8_t vin[]        = "WDB0000000TEST001";
+#define VIN_LEN             (sizeof(vin) - 1u)
 static uint8_t sw_version[] = {0x02, 0x05, 0x01};
 static uint8_t config[2]    = {0x00, 0x00};
 
 static const uds_did_t dids[] = {
-    {0xF190, vin,        sizeof(vin),        false},
+    {0xF190, vin,        VIN_LEN,            false},
     {0xF195, sw_version, sizeof(sw_version), false},
     {0x0100, config,     sizeof(config),     true},
 };
