@@ -7,11 +7,11 @@
 
 #include <stdio.h>
 
-static uint8_t vin[17] = "WDB0000000DEMO001";
+static uint8_t vin[]   = "WDB0000000DEMO001"; /* 17 chars + NUL */
 static uint8_t odo[4]  = {0x00, 0x01, 0xE2, 0x40}; /* 123456 km */
 
 static const uds_did_t dids[] = {
-    {0xF190, vin, sizeof(vin), false},
+    {0xF190, vin, sizeof(vin) - 1u, false},
     {0x0200, odo, sizeof(odo), true},
 };
 
